@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ibtihel Ben Salah | HTL Travel</title>
+
+    <style>
+      /* =========================
+   1. DESIGN SYSTEM
+========================= */
+
+      :root {
+        --midnight: #0d101c;
+        --ice-blue: #cdecfe;
+        --signal-red: #f51418;
+        --cloud-white: #f4fafc;
+        --off-white: #fbfbfb;
+
+        --font: "Poppins", "Arial", sans-serif;
+
+        --radius: 18px;
+        --space: 32px;
+        --shadow: 0 12px 35px rgba(13, 16, 28, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--midnight);
+        color: var(--midnight);
+        font-family: var(--font);
+        overflow: hidden;
+      }
+
+      /* =========================
+   2. PRESENTATION CONTAINER
+========================= */
+
+      .presentation {
+        width: 100vw;
+        height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide {
+        position: absolute;
+        width: min(100vw, 1440px);
+        height: min(100dvh, 810px);
+        aspect-ratio: 16 / 9;
+        padding: 5%;
+        background: var(--cloud-white);
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(35px);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease,
+          visibility 0.4s;
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        z-index: 2;
+      }
+
+      .slide.blue {
+        background: var(--ice-blue);
+      }
+
+      .slide.white {
+        background: var(--off-white);
+      }
+
+      /* =========================
+   3. TYPOGRAPHY
+========================= */
+
+      .eyebrow {
+        font-size: clamp(10px, 1vw, 14px);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--midnight);
+      }
+
+      h1 {
+        font-size: clamp(42px, 7vw, 90px);
+        line-height: 0.98;
+        font-weight: 800;
+        letter-spacing: -0.055em;
+      }
+
+      h2 {
+        font-size: clamp(30px, 4.5vw, 58px);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+        margin-bottom: 22px;
+      }
+
+      h3 {
+        font-size: clamp(18px, 2vw, 25px);
+        margin-bottom: 12px;
+      }
+
+      p {
+        font-size: clamp(13px, 1.3vw, 17px);
+        line-height: 1.7;
+        color: var(--midnight);
+      }
+
+      .red {
+        color: var(--signal-red);
+      }
+
+      .accent-line {
+        width: 65px;
+        height: 5px;
+        background: var(--signal-red);
+        margin: 24px 0;
+        border-radius: 5px;
+      }
+
+      /* =========================
+   4. NAVIGATION TABS
+========================= */
+
+      .tabs {
+        position: absolute;
+        top: 28px;
+        right: 5%;
+        display: flex;
+        gap: 7px;
+        z-index: 10;
+      }
+
+      .tab {
+        padding: 9px 13px;
+        border-radius: 7px;
+        background: var(--off-white);
+        color: var(--midnight);
+        font-size: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.2s;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab:hover,
+      .tab.active {
+        border-bottom-color: var(--signal-red);
+        background: var(--ice-blue);
+      }
+
+      /* =========================
+   5. GENERAL COMPONENTS
+========================= */
+
+      .content {
+        position: relative;
+        z-index: 1;
+        max-width: 1050px;
+        margin: auto;
+        padding-top: 55px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .card {
+        padding: 25px;
+        background: var(--off-white);
+        border-radius: var(--radius);
+      }
+
+      .card.blue-card {
+        background: var(--ice-blue);
+      }
+
+      .card h3 {
+        color: var(--midnight);
+      }
+
+      .number {
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--signal-red);
+        margin-bottom: 12px;
+      }
+
+      .photo {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        object-fit: cover;
+        border-radius: var(--radius);
+        display: block;
+        background: var(--ice-blue);
+      }
+
+      .photo-placeholder {
+        width: 100%;
+        min-height: 240px;
+        height: 100%;
+        border-radius: var(--radius);
+        background: linear-gradient(135deg, #cdecfe, #8abad9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      /* =========================
+   6. COVER
+========================= */
+
+      .cover {
+        padding: 0;
+        background: var(--ice-blue);
+      }
+
+      .cover-image {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(205, 236, 253, 0.85),
+            rgba(205, 236, 253, 0.25)
+          ),
+          linear-gradient(135deg, #8abad9, #cdecfe);
+      }
+
+      .cover-card {
+        position: absolute;
+        left: 9%;
+        top: 19%;
+        width: 55%;
+        max-width: 650px;
+        padding: 42px;
+        background: var(--off-white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .cover-card h1 {
+        font-size: clamp(35px, 5vw, 68px);
+      }
+
+      .cover-card p {
+        margin-top: 22px;
+      }
+
+      .cover-small {
+        position: absolute;
+        right: 7%;
+        bottom: 10%;
+        width: 27%;
+        height: 45%;
+        object-fit: cover;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      /* =========================
+   7. SPLIT LAYOUT
+========================= */
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5%;
+        height: 100%;
+        align-items: center;
+      }
+
+      .split > * {
+        min-width: 0;
+      }
+
+      .big-statement {
+        font-size: clamp(30px, 5vw, 65px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      /* =========================
+   8. FOOTER & CONTROLS
+========================= */
+
+      .footer {
+        position: absolute;
+        bottom: 24px;
+        left: 5%;
+        right: 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        font-weight: 700;
+        z-index: 5;
+      }
+
+      .controls {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        z-index: 20;
+        background: var(--off-white);
+        padding: 9px 14px;
+        border-radius: 50px;
+        box-shadow: var(--shadow);
+      }
+
+      .controls button {
+        border: 0;
+        background: transparent;
+        color: var(--midnight);
+        cursor: pointer;
+        font-size: 18px;
+        padding: 5px 10px;
+      }
+
+      .controls button:hover {
+        color: var(--signal-red);
+      }
+
+      #counter {
+        font-size: 12px;
+        font-weight: 700;
+        min-width: 48px;
+        text-align: center;
+      }
+
+      /* =========================
+   9. RESPONSIVE
+========================= */
+
+      @media (max-width: 700px) {
+        .slide {
+          padding: 7%;
+        }
+
+        .tabs {
+          top: 12px;
+          left: 4%;
+          right: 4%;
+          gap: 3px;
+          flex-wrap: wrap;
+        }
+
+        .tab {
+          font-size: 8px;
+          padding: 7px;
+        }
+
+        .content {
+          padding-top: 65px;
+        }
+
+        .grid,
+        .split {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .cover-card {
+          width: 82%;
+          left: 7%;
+          top: 27%;
+          padding: 24px;
+        }
+
+        .cover-small {
+          display: none;
+        }
+
+        .footer {
+          bottom: 60px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="presentation">
+      <!-- =========================
+     SLIDE 1 - COVER
+========================= -->
+
+      <section class="slide cover active" data-section="0">
+        <div class="cover-image"></div>
+
+        <nav class="tabs">
+          <a class="tab" data-tab="0" href="#">À propos</a>
+          <a class="tab" data-tab="1" href="#">Analyse</a>
+          <a class="tab" data-tab="2" href="#">Concept</a>
+          <a class="tab" data-tab="3" href="#">Stratégie</a>
+          <a class="tab" data-tab="4" href="#">Ma vision</a>
+        </nav>
+
+        <div class="cover-card">
+          <div class="eyebrow">HTL TRAVEL · CANDIDATURE</div>
+
+          <h1>
+            Proposition de<br />
+            Stratégie & Création<br />
+            Social Media
+          </h1>
+
+          <div class="accent-line"></div>
+
+          <p>
+            Candidature au poste de gestionnaire de réseaux sociaux – Travel
+            Agency HTL.
+          </p>
+
+          <p style="font-weight: 700; margin-top: 20px">IBTIHEL BEN SALAH</p>
+        </div>
+
+        <div class="footer">
+          <span>COMMUNICATION DIGITALE</span>
+          <span>01 / 10</span>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 2 - ABOUT
+========================= -->
+
+      <section class="slide white" data-section="0">
+        <div class="content split">
+          <div>
+            <div class="eyebrow">01 / À PROPOS DE MOI</div>
+            <h2>Un profil<br />créatif & digital.</h2>
+            <div class="accent-line"></div>
+            <p>
+              Un parcours qui combine création artistique, développement web et
+              transmission de connaissances.
+            </p>
+          </div>
+
+          <div class="grid">
+            <div class="card blue-card">
+              <h3>Créativité</h3>
+              <p>Illustration, peinture et design visuel.</p>
+            </div>
+
+            <div class="card">
+              <h3>Digital</h3>
+              <p>Frontend, SEO et expérience utilisateur.</p>
+            </div>
+
+            <div class="card">
+              <h3>Communication</h3>
+              <p>Formation, pédagogie et rédaction.</p>
+            </div>
+
+            <div class="card">
+              <h3>Organisation</h3>
+              <p>Autonomie et gestion de projets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 3 - OBSERVATION
+========================= -->
+
+      <section class="slide blue" data-section="1">
+        <div class="content">
+          <div class="eyebrow">02 / ANALYSE DE L'EXISTANT</div>
+
+          <h2>Une offre.<br />Beaucoup d'informations.</h2>
+
+          <div class="accent-line"></div>
+
+          <p style="max-width: 600px">
+            Les publications de voyage regroupent parfois de nombreuses
+            informations dans un seul visuel.
+          </p>
+
+          <div style="margin-top: 35px">
+            <div class="big-statement">
+              Et si chaque information<br />
+              avait son propre espace ?
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 4 - CASE STUDY
+========================= -->
+
+      <section class="slide white" data-section="2">
+        <div class="content split">
+          <div>
+            <div class="eyebrow">03 / CONCEPT CRÉATIF</div>
+            <h2>Chine<br />Éternelle.</h2>
+
+            <p>
+              Une proposition personnelle de refonte d'une publication
+              promotionnelle HTL Travel.
+            </p>
+
+            <div class="accent-line"></div>
+
+            <p style="font-weight: 700">
+              Hiérarchie visuelle · Lisibilité · Impact
+            </p>
+          </div>
+
+          <div class="photo-placeholder">
+            REMPLACER PAR MON AFFICHE CHINE ÉTERNELLE
+          </div>
+        </div>
+
+        <div class="footer">
+          <span>ÉTUDE DE CAS PERSONNELLE</span>
+          <span>04 / 10</span>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 5 - CONTENT STRATEGY
+========================= -->
+
+      <section class="slide blue" data-section="3">
+        <div class="content">
+          <div class="eyebrow">04 / STRATÉGIE DE CONTENU</div>
+
+          <h2>Un voyage.<br />Plusieurs histoires.</h2>
+
+          <p>
+            Transformer chaque circuit en plusieurs contenus complémentaires.
+          </p>
+
+          <div class="grid" style="margin-top: 30px">
+            <div class="card">
+              <div class="number">01</div>
+              <h3>La destination</h3>
+              <p>Donner envie de découvrir.</p>
+            </div>
+
+            <div class="card">
+              <div class="number">02</div>
+              <h3>L'itinéraire</h3>
+              <p>Présenter les étapes.</p>
+            </div>
+
+            <div class="card">
+              <div class="number">03</div>
+              <h3>Les expériences</h3>
+              <p>Mettre en avant les incontournables.</p>
+            </div>
+
+            <div class="card">
+              <div class="number">04</div>
+              <h3>Les prestations</h3>
+              <p>Expliquer ce qui est inclus.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 6 - PLATFORMS
+========================= -->
+
+      <section class="slide white" data-section="3">
+        <div class="content">
+          <div class="eyebrow">04 / STRATÉGIE DE CONTENU</div>
+
+          <h2>Un contenu.<br />Plusieurs formats.</h2>
+
+          <div class="grid">
+            <div class="card blue-card">
+              <h3>Instagram</h3>
+              <p>Carrousels, Reels et Stories.</p>
+            </div>
+
+            <div class="card">
+              <h3>Facebook</h3>
+              <p>Publications multi-images et vidéos.</p>
+            </div>
+
+            <div class="card">
+              <h3>TikTok</h3>
+              <p>Vidéos courtes et découvertes immersives.</p>
+            </div>
+
+            <div class="card">
+              <h3>LinkedIn</h3>
+              <p>Expertise et actualités de l'entreprise.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 7 - CUSTOMER EXPERIENCE
+========================= -->
+
+      <section class="slide blue" data-section="3">
+        <div class="content split">
+          <div>
+            <div class="eyebrow">04 / EXPÉRIENCE CLIENT</div>
+
+            <h2>Vendre une expérience,<br />pas seulement un voyage.</h2>
+
+            <div class="accent-line"></div>
+
+            <p>
+              Rassurer les futurs voyageurs grâce à des contenus pratiques et
+              accessibles.
+            </p>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom: 15px">
+              <h3>Comment réserver ?</h3>
+            </div>
+
+            <div class="card" style="margin-bottom: 15px">
+              <h3>Que faut-il préparer ?</h3>
+            </div>
+
+            <div class="card">
+              <h3>Quel accompagnement est prévu ?</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 8 - COMMUNITY
+========================= -->
+
+      <section class="slide white" data-section="3">
+        <div class="content">
+          <div class="eyebrow">04 / COMMUNAUTÉ</div>
+
+          <h2>Créer une relation<br />de confiance.</h2>
+
+          <div class="grid">
+            <div class="card blue-card">
+              <h3>Témoignages</h3>
+              <p>Retours d'expérience des voyageurs.</p>
+            </div>
+
+            <div class="card">
+              <h3>Coulisses</h3>
+              <p>Préparation et organisation des circuits.</p>
+            </div>
+
+            <div class="card">
+              <h3>Conseils</h3>
+              <p>Astuces et informations pratiques.</p>
+            </div>
+
+            <div class="card">
+              <h3>Interactions</h3>
+              <p>Quiz, sondages et questions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 9 - EDITORIAL PLANNING
+========================= -->
+
+      <section class="slide blue" data-section="3">
+        <div class="content">
+          <div class="eyebrow">04 / ORGANISATION</div>
+
+          <h2>Quatre piliers éditoriaux.</h2>
+
+          <div class="grid" style="margin-top: 30px">
+            <div class="card">
+              <div class="number">01</div>
+              <h3>INSPIRER</h3>
+              <p>Destinations et expériences.</p>
+            </div>
+
+            <div class="card">
+              <div class="number">02</div>
+              <h3>INFORMER</h3>
+              <p>Conseils et prestations.</p>
+            </div>
+
+            <div class="card">
+              <div class="number">03</div>
+              <h3>RASSURER</h3>
+              <p>Témoignages et FAQ.</p>
+            </div>
+
+            <div class="card">
+              <div class="number">04</div>
+              <h3>CONVERTIR</h3>
+              <p>Offres et réservations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SLIDE 10 - CONCLUSION
+========================= -->
+
+      <section class="slide white" data-section="4">
+        <div class="content">
+          <div class="eyebrow">05 / MA VISION POUR HTL</div>
+
+          <h1 style="font-size: clamp(42px, 7vw, 85px)">
+            Inspirer.<br />
+            Informer.<br />
+            Rassurer.<br />
+            <span class="red">Convertir.</span>
+          </h1>
+
+          <div class="accent-line"></div>
+
+          <p style="max-width: 550px">
+            Associer créativité, compréhension du digital et communication
+            orientée client.
+          </p>
+
+          <h3 style="margin-top: 35px">IBTIHEL BEN SALAH</h3>
+
+          <p>
+            <a
+              href="https://ibtihelbensalah-art.vercel.app/"
+              style="color: var(--midnight)"
+            >
+              Portfolio créatif
+            </a>
+            ·
+            <a
+              href="https://ibtihelbensalah-dev.vercel.app/"
+              style="color: var(--midnight)"
+            >
+              Portfolio développement
+            </a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+     CONTROLS
+========================= -->
+
+    <div class="controls">
+      <button id="prev" aria-label="Previous slide">←</button>
+      <span id="counter">01 / 10</span>
+      <button id="next" aria-label="Next slide">→</button>
+    </div>
+
+    <script>
+      /* =========================
+   SLIDE NAVIGATION
+========================= */
+
+      const slides = [...document.querySelectorAll(".slide")];
+      const tabs = [...document.querySelectorAll(".tab")];
+
+      let current = 0;
+
+      function showSlide(index) {
+        current = Math.max(0, Math.min(index, slides.length - 1));
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === current);
+        });
+
+        const section = slides[current].dataset.section;
+
+        tabs.forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.tab === section);
+        });
+
+        document.getElementById("counter").textContent =
+          `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      }
+
+      document.getElementById("next").addEventListener("click", () => {
+        showSlide(current + 1);
+      });
+
+      document.getElementById("prev").addEventListener("click", () => {
+        showSlide(current - 1);
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          const section = Number(tab.dataset.tab);
+          const target = slides.findIndex(
+            (slide) => Number(slide.dataset.section) === section,
+          );
+
+          if (target !== -1) showSlide(target);
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          showSlide(current + 1);
+        }
+
+        if (e.key === "ArrowLeft") {
+          showSlide(current - 1);
+        }
+
+        if (e.key === "Home") showSlide(0);
+        if (e.key === "End") showSlide(slides.length - 1);
+      });
+
+      showSlide(0);
+    </script>
+  </body>
+</html>
