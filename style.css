@@ -1,0 +1,423 @@
+:root {
+  --midnight: #0d101c;
+  --ice-blue: #cdecfe;
+  --signal-red: #f51418;
+  --cloud-white: #f4fafc;
+  --off-white: #fbfbfb;
+
+  --font: "Poppins", "Arial", sans-serif;
+
+  --radius: 18px;
+  --space: 32px;
+  --shadow: 0 12px 35px rgba(13, 16, 28, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--midnight);
+  color: var(--midnight);
+  font-family: var(--font);
+  overflow: hidden;
+}
+a {
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+}
+/* =========================
+   2. PRESENTATION CONTAINER
+========================= */
+
+.presentation {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide {
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  padding: 5%;
+  background: var(--cloud-white);
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(35px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.slide.blue {
+  background: var(--ice-blue);
+}
+
+.slide.white {
+  background: var(--off-white);
+}
+
+/* =========================
+   3. TYPOGRAPHY
+========================= */
+
+.eyebrow {
+  font-size: clamp(10px, 1vw, 14px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--midnight);
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 90px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  font-size: clamp(30px, 4.5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin-bottom: 22px;
+}
+
+h3 {
+  font-size: clamp(18px, 2vw, 25px);
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: clamp(13px, 1.3vw, 17px);
+  line-height: 1.7;
+  color: var(--midnight);
+}
+
+.red {
+  color: var(--signal-red);
+}
+
+.accent-line {
+  width: 65px;
+  height: 5px;
+  background: var(--signal-red);
+  margin: 24px 0;
+  border-radius: 5px;
+}
+
+/* =========================
+   4. NAVIGATION TABS
+========================= */
+
+.tabs {
+  position: absolute;
+  top: 28px;
+  right: 5%;
+  display: flex;
+  gap: 7px;
+  z-index: 10;
+}
+
+.tab {
+  padding: 9px 13px;
+  border-radius: 7px;
+  background: var(--off-white);
+  color: var(--midnight);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+  border-bottom: 3px solid transparent;
+}
+
+.tab:hover,
+.tab.active {
+  border-bottom-color: var(--signal-red);
+  background: var(--ice-blue);
+}
+
+/* =========================
+   5. GENERAL COMPONENTS
+========================= */
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 1050px;
+  margin: auto;
+  padding-top: 55px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 25px;
+  background: var(--off-white);
+  border-radius: var(--radius);
+}
+
+.card.blue-card {
+  background: var(--ice-blue);
+}
+
+.card h3 {
+  color: var(--midnight);
+}
+
+.number {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--signal-red);
+  margin-bottom: 12px;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+  background: var(--ice-blue);
+}
+
+.photo-placeholder {
+  width: 40%;
+  max-height: 800%;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #cdecfe, #8abad9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================
+   6. COVER
+========================= */
+
+.cover {
+  padding: 0;
+  background: var(--ice-blue);
+}
+
+.cover-image {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(205, 236, 253, 0.85),
+      rgba(205, 236, 253, 0.25)
+    ),
+    linear-gradient(135deg, #8abad9, #cdecfe);
+}
+
+.cover-card {
+  position: absolute;
+  left: 9%;
+  top: 19%;
+  width: 55%;
+  max-width: 650px;
+  padding: 42px;
+  background: var(--off-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cover-card h1 {
+  font-size: clamp(35px, 5vw, 68px);
+}
+
+.cover-card p {
+  margin-top: 22px;
+}
+
+.cover-small {
+  position: absolute;
+  right: 7%;
+  bottom: 10%;
+  width: 27%;
+  height: 45%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   7. SPLIT LAYOUT
+========================= */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  height: 100%;
+  align-items: center;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.big-statement {
+  font-size: clamp(30px, 5vw, 65px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+/* =========================
+   8. FOOTER & CONTROLS
+========================= */
+
+.footer {
+  position: absolute;
+  bottom: 24px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 5;
+}
+
+.controls {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 20;
+  background: var(--off-white);
+  padding: 9px 14px;
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+}
+
+.controls button {
+  border: 0;
+  background: transparent;
+  color: var(--midnight);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px 10px;
+}
+
+.controls button:hover {
+  color: var(--signal-red);
+}
+
+#counter {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 48px;
+  text-align: center;
+}
+.between {
+  display: flex;
+  justify-content: space-between;
+}
+.pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.accent {
+  background: var(--signal-red);
+  color: var(--off-white);
+}
+.primary {
+  border: 1px solid var(--signal-red);
+  color: var(--signal-red);
+}
+[data-section="0"] .cover-image {
+  background-image: url(https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+[data-section="4"] {
+  background-image: url(https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  color: var(--off-white);
+}
+.creator {
+  align-self: flex-end;
+}
+/* =========================
+   9. RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+  .slide {
+    padding: 7%;
+  }
+
+  .tabs {
+    top: 12px;
+    left: 4%;
+    right: 4%;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-size: 8px;
+    padding: 7px;
+  }
+
+  .content {
+    padding-top: 65px;
+  }
+
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cover-card {
+    width: 82%;
+    left: 7%;
+    top: 27%;
+    padding: 24px;
+  }
+
+  .cover-small {
+    display: none;
+  }
+
+  .footer {
+    bottom: 60px;
+  }
+}
