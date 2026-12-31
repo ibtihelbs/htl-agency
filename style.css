@@ -1,6 +1,6 @@
 @font-face {
   font-family: "vamour";
-  src: url("./fonts/vamour.otf") format("opentype");
+  src: url("./fonts/vamour.ttf") format("truetype");
 }
 @font-face {
   font-family: "sl";
