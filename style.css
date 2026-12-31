@@ -379,6 +379,7 @@ p {
 .primary {
   border: 1px solid var(--signal-red);
   color: var(--signal-red);
+  background-color: var(--ice-blue);
 }
 [data-section="0"] .cover-image {
   background-image: url(./images/first.jpg);
@@ -404,6 +405,9 @@ p {
   backdrop-filter: blur(8.1px);
   -webkit-backdrop-filter: blur(8.1px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.vision {
+  background-image: url(./images/miltiadis-fragkidis-YZBuJZ808-4-unsplash.jpg) !important;
 }
 .creator {
   align-self: flex-end;
